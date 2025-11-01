@@ -1,0 +1,15 @@
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: black;
+    padding: 10px;
+}
+
+.navbar a {
+    color: red;
+}
+
+@media (max-width:600px) {
+    .navbar {flex-direction: column;}
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card">
+            <h2>Ejercicio 02: ¿Es igual a 100?</h2>
+
+            <div class="instructions">
+                <h3>Instrucciones</h3>
+                <p>En este ejercicio, vamos a comprobar si una variable llamada <code>valor</code> es exactamente igual a 100.</p>
+                <p>Si lo es, se mostrará un mensaje de felicitación. ¡Vamos a verlo en acción!</p>
+            </div>
+
+            <div class="question-box">
+                <label for="user-input">Introduce el valor numérico:</label>
+                <input type="number" id="user-input" placeholder="Escribe aquí el número">
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <p id="mensaje"></p>
+            </div>
+
+            <button id="ejecutarBtn">¡Ejecutar Ejercicio!</button>
+        </div>
+    </div>
+
+    <script> const mensajeElemento = document.getElementById("mensaje");
+const ejecutarBtn = document.getElementById("ejecutarBtn");
+const resultBox = document.getElementById("resultBox");
+
+const userInput = document.getElementById("user-input");
+
+function verificarValor() {
+    resultBox.classList.remove('success', 'error');
+    mensajeElemento.textContent = "";
+
+    let valorIngresado = parseInt(userInput.value);
+
+    if (isNaN(valorIngresado)) {
+        mensajeElemento.textContent = "Por favor, introduce un número válido.";
+        resultBox.classList.add('error');
+    }
+    else if (valorIngresado === 100) {
+        mensajeElemento.innerHTML = "Correcto! El valor es exactamente igual a 100.";
+        resultBox.classList.add('success');
+    } else {
+        mensajeElemento.textContent = "Lo siento, el valor no es 100.";
+        resultBox.classList.add('error'); 
+    }
+}
+
+ejecutarBtn.addEventListener("click", verificarValor);
+
+</script>
+    
+</body>
+</html>
